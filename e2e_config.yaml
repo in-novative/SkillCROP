@@ -1,0 +1,74 @@
+# sra-bench 端到端评测配置（复制为 e2e_config.yaml 后填写模型信息）
+data:
+  corpus_path: sra-bench/corpus/corpus.json
+  instances_dir: sra-bench/instances
+
+split:
+  path: results/e2e/split.json
+  train_ratio: 0.5
+  seed: 42
+
+retrieval:
+  emb_dir: embeddings_sra        # export_embeddings.py 的输出目录
+  auto_export: false             # true: 嵌入缺失时自动运行 export_embeddings.py
+  export_args:
+    devices: "0"                 # 例如 "auto" / "0" / "0,2,4" / "cpu"
+    skill_max_seq_length: 4096
+    encode_batch_size: 8
+  topk_export: 5                 # 离线缓存 top-5，在线可少取
+
+budgets:
+  skill_max_chars: 16384         # 单 skill 正文截断（字符）
+  skills_total_chars: 65536      # skill 注入区总预算（字符）
+
+llm_defaults:
+  temperature: 0.0
+  max_output_tokens: 4096
+  timeout_s: 180
+  max_retries: 3
+  concurrency: 4
+
+methods:
+  llm_selection:
+    page_format: name_desc       # 目录页格式：name_desc | name_only
+    page_size: 300
+    max_browse_rounds: 4
+    max_select: 5
+  progressive_disclosure:
+    page_size: 800
+    max_browse_rounds: 4
+    shortlist_size: 20
+    max_select: 5
+  calibration:
+    topk: 3                      # 在线注入的 skill 数
+
+judge:
+  numeric_rel_tol: 0.0001
+  bigcodebench_timeout_s: 15
+  judge_llm:
+    enabled: false               # true 时需指定 judge 模型名
+    model: null                  # 填 models 列表中的 name
+
+run:
+  dir: results/e2e
+  sample_per_dataset: null       # null=全量 test；如 100=每数据集抽 100 条
+
+# ============ 待测模型（由用户填写，可多个） ============
+# 本地 vLLM 部署（先运行: bash scripts/serve_local_models.sh start）
+models:
+  - name: Qwen3-4B
+    base_url: "http://localhost:8001/v1"
+    api_key: "EMPTY"
+    model_id: "Qwen3-4B"            # 与 --served-model-name 一致
+    concurrency: 8
+    max_output_tokens: 8192
+    extra_body:                     # 关闭 thinking，避免 token 消耗翻倍
+      chat_template_kwargs:
+        enable_thinking: false
+
+  - name: Llama-3.1-8B-Instruct      # base 版无法遵循对话格式，已切换 Instruct
+    base_url: "http://localhost:8002/v1"
+    api_key: "EMPTY"
+    model_id: "Llama-3.1-8B-Instruct"
+    concurrency: 8
+    max_output_tokens: 4096

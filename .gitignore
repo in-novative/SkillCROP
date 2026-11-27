@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv*/
+/sra-bench/
+/skillret/
+/external/SR-Agents/data/
+/results/
+/models/
+/embeddings*/
+/repro_runs/
+*.log
