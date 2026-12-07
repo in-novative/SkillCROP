@@ -20,8 +20,8 @@ RNG：每 cluster 独立 default_rng(4242 + cluster_id)（与 meta.json 一致�
 JSON；--force 重算置换。日志写入 results/mechanism_v2/{ds}_spectrum.log。
 
 用法：
-  python3 scripts/mechanism_v2_spectrum.py --dataset sra
-  python3 scripts/mechanism_v2_spectrum.py --dataset skillret --n-perm 1000
+  python3 -m experiments.mechanism_v2_spectrum --dataset sra
+  python3 -m experiments.mechanism_v2_spectrum --dataset skillret --n-perm 1000
 """
 import argparse
 import hashlib

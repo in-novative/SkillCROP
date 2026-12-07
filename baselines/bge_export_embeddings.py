@@ -44,14 +44,14 @@ import numpy as np
 # Reuse the reference export pipeline (single source of truth for data
 # loading, multi-GPU encoding, verification).
 from common import add_protocol_args  # noqa: F401  (also patches sys.path)
-from export_skillret_embeddings import (
+from scripts.export_skillret_embeddings import (
     SKILL_FIELDS as SR_SKILL_FIELDS,
     build_text as sr_build_text,
     load_qrels as sr_load_qrels,
     load_queries as sr_load_queries,
     load_skills as sr_load_skills,
 )
-from export_embeddings import (
+from scripts.export_embeddings import (
     SKILL_FIELDS,
     analyze_token_lengths,
     build_text,

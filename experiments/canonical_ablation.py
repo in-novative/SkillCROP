@@ -32,7 +32,7 @@ Diagnostics reported
   Paired bootstrap CIs compare SkillDOC against the offline baselines.
 
 Usage:
-  python canonical_ablation.py --emb-dir embeddings_sra \
+  python -m experiments.canonical_ablation --emb-dir embeddings_sra \
       --split-file splits/sra_canonical.json \
       --canonical results/canonical_sra.json \
       --output results/ablation_sra.json

@@ -15,7 +15,7 @@ the in-domain reference. A small drop (LODO ~= in-domain) means the
 learned geometry transfers across domains.
 
 Usage:
-  python canonical_lodo.py --emb-dir embeddings_sra \
+  python -m experiments.canonical_lodo --emb-dir embeddings_sra \
       --split-file splits/sra_canonical.json \
       --canonical results/canonical_sra.json \
       --output results/lodo_sra.json

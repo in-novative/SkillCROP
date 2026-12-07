@@ -14,16 +14,16 @@ Improvements:
 
 Usage:
   # multi-GPU (8 GPUs, 8192 tokens, batch=2 per GPU)
-  python export_embeddings.py --devices auto --skill-max-seq-length 8192 --encode-batch-size 2
+  python scripts/export_embeddings.py --devices auto --skill-max-seq-length 8192 --encode-batch-size 2
 
   # specific GPUs (e.g., GPU 0,2,4)
-  python export_embeddings.py --devices 0,2,4 --skill-max-seq-length 1024
+  python scripts/export_embeddings.py --devices 0,2,4 --skill-max-seq-length 1024
 
   # single GPU
-  python export_embeddings.py --devices 0 --skill-max-seq-length 1024 --encode-batch-size 8
+  python scripts/export_embeddings.py --devices 0 --skill-max-seq-length 1024 --encode-batch-size 8
 
   # CPU-only
-  python export_embeddings.py --devices cpu --skill-max-seq-length 1024
+  python scripts/export_embeddings.py --devices cpu --skill-max-seq-length 1024
 """
 
 import argparse

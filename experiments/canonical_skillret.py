@@ -18,7 +18,7 @@ Method categories identical:
 Two-stage reranking: canonical_skillret_rerank.py (GPU).
 
 Usage:
-  python canonical_skillret.py [--smoke]
+  python -m experiments.canonical_skillret [--smoke]
 """
 
 import argparse

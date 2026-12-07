@@ -14,8 +14,8 @@ Dev grid (fixed a priori): K in {1,2,4,6,8,13,20} x R in {1,2,3,5},
 selection rule: dev R@10, MAP tie-break — same as the main experiments.
 
 Usage:
-  python canonical_encoder_bge.py --dataset sra
-  python canonical_encoder_bge.py --dataset skillret
+  python -m experiments.canonical_encoder_bge --dataset sra
+  python -m experiments.canonical_encoder_bge --dataset skillret
 """
 
 import argparse

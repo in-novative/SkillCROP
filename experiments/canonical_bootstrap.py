@@ -17,8 +17,8 @@ averages the domain means, mirroring the macro-domain metric definition).
 Resampling unit: query (paired). n_boot = 10000, seed = 0.
 
 Usage:
-  python canonical_bootstrap.py --dataset sra
-  python canonical_bootstrap.py --dataset skillret
+  python -m experiments.canonical_bootstrap --dataset sra
+  python -m experiments.canonical_bootstrap --dataset skillret
 """
 
 import argparse

@@ -8,7 +8,7 @@ No new evaluations are performed here — the test set was already evaluated
 once per seed after configuration lock.
 
 Usage:
-  python e1_matched_rank_report.py --in-dir results/e1 --out-dir results/e1
+  python -m experiments.e1_matched_rank_report --in-dir results/e1 --out-dir results/e1
 """
 
 import argparse
@@ -18,7 +18,7 @@ import os
 import re
 import numpy as np
 
-from e1_matched_rank import ALL_METRICS, holm_correct, sample_sd
+from .e1_matched_rank import ALL_METRICS, holm_correct, sample_sd
 
 TABLE_METRICS = ["MAP", "MRR@10", "R@1", "R@10", "R@50", "nDCG@10"]
 PAIRED_METRICS = ["R@10", "R@1", "MAP", "MRR@10", "nDCG@10"]

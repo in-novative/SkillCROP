@@ -18,7 +18,7 @@ Stage-1 variants reranked:
 Output: results/canonical_sra_rerank.json (canonical metadata format).
 
 Usage (your GPU terminal):
-  python canonical_sra_rerank.py [--device cuda]
+  python -m experiments.canonical_sra_rerank [--device cuda]
 """
 
 import argparse
@@ -35,7 +35,7 @@ from calibration_pipeline import (
     l2_normalize_rows, load_embeddings, retrieve_topk,
 )
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                                 "baselines"))
 from dense_rerank_baseline import rerank_pairs  # noqa: E402
 

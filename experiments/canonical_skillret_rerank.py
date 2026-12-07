@@ -10,7 +10,7 @@ fixed hyperparameters (depth=50, max_len=1024). Stage-1 variants: Raw and
 SkillDOC. Output: results/canonical_skillret_rerank.json.
 
 Usage (GPU terminal):
-  python canonical_skillret_rerank.py [--device cuda]
+  python -m experiments.canonical_skillret_rerank [--device cuda]
 """
 
 import argparse
@@ -27,7 +27,7 @@ from calibration_pipeline import (
     l2_normalize_rows, load_embeddings, retrieve_topk,
 )
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                                 "baselines"))
 from dense_rerank_baseline import rerank_pairs  # noqa: E402
 

@@ -29,15 +29,15 @@ Field mapping applied:
 
 Usage:
   # multi-GPU (all visible GPUs, 8192 tokens, batch=2 per GPU)
-  python export_skillret_embeddings.py --devices auto \
+  python scripts/export_skillret_embeddings.py --devices auto \
       --skill-max-seq-length 8192 --encode-batch-size 2
 
   # test split is default; train split (10,123 skills / 63,259 queries):
-  python export_skillret_embeddings.py --split train \
+  python scripts/export_skillret_embeddings.py --split train \
       --output-dir embeddings_skillret_train
 
   # CPU-only smoke test on a small subset
-  python export_skillret_embeddings.py --devices cpu \
+  python scripts/export_skillret_embeddings.py --devices cpu \
       --limit-skills 200 --limit-queries 50 --skill-max-seq-length 512
 """
 

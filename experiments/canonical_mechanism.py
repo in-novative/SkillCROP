@@ -32,8 +32,8 @@ Diagnostics
   between the pseudo-top1 subspace and the gold-anchor / random subspaces.
 
 Usage:
-  python canonical_mechanism.py --dataset sra
-  python canonical_mechanism.py --dataset skillret
+  python -m experiments.canonical_mechanism --dataset sra
+  python -m experiments.canonical_mechanism --dataset skillret
 """
 
 import argparse

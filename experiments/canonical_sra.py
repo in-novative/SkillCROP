@@ -28,8 +28,8 @@ Output JSON contains: split manifest, query IDs, embedding hashes, model
 version, dev selection table, locked configs, and per-query results.
 
 Usage:
-  python canonical_sra.py                       # full canonical run
-  python canonical_sra.py --smoke               # tiny dev sweep for sanity
+  python -m experiments.canonical_sra                       # full canonical run
+  python -m experiments.canonical_sra --smoke               # tiny dev sweep for sanity
 """
 
 import argparse

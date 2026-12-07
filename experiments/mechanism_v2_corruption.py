@@ -20,9 +20,9 @@ RNG（与 meta.json 一致）：每个 run 独立 default_rng(977 + 101*perm_see
 --force 强制全部重算。日志写入 results/mechanism_v2/{ds}_corruption.log。
 
 用法：
-  python3 scripts/mechanism_v2_corruption.py --dataset sra
-  python3 scripts/mechanism_v2_corruption.py --dataset skillret
-  python3 scripts/mechanism_v2_corruption.py --dataset sra --force
+  python3 -m experiments.mechanism_v2_corruption --dataset sra
+  python3 -m experiments.mechanism_v2_corruption --dataset skillret
+  python3 -m experiments.mechanism_v2_corruption --dataset sra --force
 """
 import argparse
 import hashlib

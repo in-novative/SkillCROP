@@ -21,8 +21,8 @@ Implements the protocol in ipm-additional-experiments-2026-10-14.md (E1):
   MRR@10 tie-breaker; the test set is evaluated once after selection.
 
 Usage:
-  python e1_matched_rank.py --corpus sra      --out-dir results/e1
-  python e1_matched_rank.py --corpus skillret --out-dir results/e1
+  python -m experiments.e1_matched_rank --corpus sra      --out-dir results/e1
+  python -m experiments.e1_matched_rank --corpus skillret --out-dir results/e1
 """
 
 import argparse

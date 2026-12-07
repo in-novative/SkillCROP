@@ -12,7 +12,7 @@ Predeclared comparisons (primary metric R@10):
 Holm family = {primary, secondary} x corpus x seed.
 
 Usage:
-  python e1b_hybrid_report.py --in-dir results/e1b --out-dir results/e1b
+  python -m experiments.e1b_hybrid_report --in-dir results/e1b --out-dir results/e1b
 """
 
 import argparse
@@ -22,7 +22,7 @@ import os
 import re
 import numpy as np
 
-from e1_matched_rank import holm_correct, sample_sd
+from .e1_matched_rank import holm_correct, sample_sd
 
 TABLE_METRICS = ["MAP", "MRR@10", "R@1", "R@10", "R@50", "nDCG@10"]
 

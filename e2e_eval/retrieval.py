@@ -36,7 +36,7 @@ def _auto_export(cfg: dict, emb_dir: str):
     """按配置调用 export_embeddings.py 生成嵌入。"""
     rcfg = cfg["retrieval"]
     args = rcfg.get("export_args", {})
-    cmd = [sys.executable, os.path.join(cfg["_repo_root"], "export_embeddings.py"),
+    cmd = [sys.executable, os.path.join(cfg["_repo_root"], "scripts", "export_embeddings.py"),
            "--output-dir", emb_dir,
            "--corpus-path", abs_path(cfg, cfg["data"]["corpus_path"]),
            "--instances-dir", abs_path(cfg, cfg["data"]["instances_dir"])]
@@ -104,7 +104,7 @@ def build(cfg: dict, smoke: bool = False) -> dict:
         else:
             raise FileNotFoundError(
                 f"嵌入目录不完整：{emb_dir}\n"
-                f"  方式一：运行 export_embeddings.py --output-dir {emb_dir}\n"
+                f"  方式一：运行 python scripts/export_embeddings.py --output-dir {emb_dir}\n"
                 f"  方式二：配置 retrieval.auto_export: true 后重试")
 
     # 1. 加载嵌入与金标

@@ -18,8 +18,8 @@
   - 谱检验：直接引用 spectrum_null.json（dataset-level 置换零分布 + 加一校正 p）。
 
 用法：
-  python3 scripts/mechanism_v2_report.py --dataset sra
-  python3 scripts/mechanism_v2_report.py --dataset all   # 追加合并 figure2_data.csv
+  python3 -m experiments.mechanism_v2_report --dataset sra
+  python3 -m experiments.mechanism_v2_report --dataset all   # 追加合并 figure2_data.csv
 """
 import argparse
 import csv

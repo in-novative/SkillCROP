@@ -51,10 +51,10 @@ beyond the locked offline transform.
 Output: results/m7_cbie_{skillret,sra}.json (+ run_registry.json update).
 
 Usage:
-  python m7_cbie.py --dataset all        # both benchmarks
-  python m7_cbie.py --dataset sra
-  python m7_cbie.py --dataset skillret
-  python m7_cbie.py --dataset sra --smoke --no-registry   # quick check
+  python -m experiments.m7_cbie --dataset all        # both benchmarks
+  python -m experiments.m7_cbie --dataset sra
+  python -m experiments.m7_cbie --dataset skillret
+  python -m experiments.m7_cbie --dataset sra --smoke --no-registry   # quick check
 
 CPU-only (post-hoc linear algebra); no GPU required.
 """
@@ -72,7 +72,7 @@ from calibration_pipeline import (
     build_gold_sets, evaluate_retrieval, l2_normalize_rows, load_embeddings,
     retrieve_topk,
 )
-from canonical_bootstrap import METRICS as BOOT_METRICS, aligned_records, \
+from .canonical_bootstrap import METRICS as BOOT_METRICS, aligned_records, \
     paired_bootstrap
 
 SEED = 42
@@ -190,7 +190,7 @@ def sha256_file(path):
     return h.hexdigest()
 
 
-def update_registry(out_path, config, script_path="m7_cbie.py",
+def update_registry(out_path, config, script_path="experiments/m7_cbie.py",
                     experiment_name="", n_per_query=None):
     """Append/replace an entry for out_path in results/run_registry.json,
     mirroring the existing entry format."""

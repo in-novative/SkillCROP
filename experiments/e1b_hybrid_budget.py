@@ -31,8 +31,8 @@ one-shot test evaluation after configuration lock, per-query paired
 bootstrap (10,000 resamples), Holm correction.
 
 Usage:
-  python e1b_hybrid_budget.py --corpus sra      --out-dir results/e1b
-  python e1b_hybrid_budget.py --corpus skillret --out-dir results/e1b
+  python -m experiments.e1b_hybrid_budget --corpus sra      --out-dir results/e1b
+  python -m experiments.e1b_hybrid_budget --corpus skillret --out-dir results/e1b
 """
 
 import argparse
@@ -52,7 +52,7 @@ from calibration_pipeline import (
     paired_bootstrap_ci,
     record_stage,
 )
-from e1_matched_rank import (
+from .e1_matched_rank import (
     CANDIDATE_K,
     CANDIDATE_RANKS,
     CORPORA,
