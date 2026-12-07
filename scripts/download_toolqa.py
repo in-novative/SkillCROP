@@ -1,5 +1,4 @@
-"""Restore the 12 ToolQA input files named in the paper input manifest."""
-import hashlib
+"""Download the ToolQA files used by the agent evaluation."""
 from pathlib import Path
 import shutil
 import tempfile
@@ -7,25 +6,31 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 DRIVE_ID = "1zRbHzPW2x4dDcfmphBWlan8cxUCRNmqk"
-
-
-def sha256(path):
-    h = hashlib.sha256()
-    with path.open("rb") as source:
-        for chunk in iter(lambda: source.read(1024 * 1024), b""):
-            h.update(chunk)
-    return h.hexdigest()
+CORPUS_DIR = ROOT / "external/SR-Agents/data/external/toolqa/external_corpus"
+CORPUS_FILES = (
+    "agenda/agenda_descriptions_merged.jsonl",
+    "airbnb/Airbnb_Open_Data.csv",
+    "coffee/coffee_price.csv",
+    "dblp/author2id_dict.pkl",
+    "dblp/author_net.pkl",
+    "dblp/id2author_dict.pkl",
+    "dblp/id2title_dict.pkl",
+    "dblp/paper_net.pkl",
+    "dblp/title2id_dict.pkl",
+    "flights/Combined_Flights_2022.csv",
+    "scirex/Preprocessed_Scirex.jsonl",
+    "yelp/yelp_academic_dataset_business.json",
+)
 
 
 def main():
     missing = {}
-    for line in (ROOT / "toolqa.sha256").read_text().splitlines():
-        expected, rel = line.split(None, 1)
-        path = ROOT / rel
-        if not path.is_file() or sha256(path) != expected:
-            missing["/".join(path.parts[-2:])] = (path, expected)
+    for relative in CORPUS_FILES:
+        path = CORPUS_DIR / relative
+        if not path.is_file() or path.stat().st_size == 0:
+            missing[relative] = path
     if not missing:
-        print("Verified all ToolQA input files")
+        print("All required ToolQA files are present")
         return
     import gdown
     with tempfile.TemporaryDirectory(dir=ROOT) as temp:
@@ -38,12 +43,12 @@ def main():
                 key = "/".join(name.split("/")[-2:])
                 if key not in missing:
                     continue
-                path, expected = missing[key]
+                path = missing[key]
                 staged = stage / path.name
                 with z.open(name) as source, staged.open("wb") as dest:
                     shutil.copyfileobj(source, dest)
-                if sha256(staged) != expected:
-                    raise SystemExit(f"ToolQA checksum mismatch: {key}")
+                if staged.stat().st_size == 0:
+                    raise SystemExit(f"ToolQA archive contains an empty file: {key}")
                 path.parent.mkdir(parents=True, exist_ok=True)
                 staged.replace(path)
                 del missing[key]

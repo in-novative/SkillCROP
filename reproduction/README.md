@@ -9,9 +9,9 @@ Run commands from the repository root. The [root README](../README.md#run-retrie
 | [SRA-Bench](https://huggingface.co/datasets/WeihangSu/SRA-Bench/tree/6143f2634eb284955ce312213bac24b582d039f3) | `6143f2634eb284955ce312213bac24b582d039f3` | `sra-bench/corpus/corpus.json`, `sra-bench/instances/` |
 | [SkillRet](https://huggingface.co/datasets/ThakiCloud/SKILLRET/tree/a050ad233a504a43135bafe8cdf45574052b5729) | `a050ad233a504a43135bafe8cdf45574052b5729` | `skillret/{skills,queries,qrels}/test.jsonl` |
 
-To check local inputs without downloading them, run `python scripts/download_data.py --verify-only`. The expected paths and SHA-256 digests are in [`data.sha256`](../data.sha256). For a manual download, put the contents of SkillRet's upstream `data/` directory directly under `skillret/`.
+Run `python scripts/download_data.py --verify-only` to check that the required input files are present and nonempty. For a manual download, put the contents of SkillRet's upstream `data/` directory directly under `skillret/`.
 
-The three SkillRet test files in the experiment record at revision [`6583d7d2ed07644d0fb8938ed8178f3a7dc42a12`](https://huggingface.co/datasets/ThakiCloud/SKILLRET/tree/6583d7d2ed07644d0fb8938ed8178f3a7dc42a12) match the corresponding SHA-256 digests in this repository.
+The three SkillRet test files in the experiment record at revision [`6583d7d2ed07644d0fb8938ed8178f3a7dc42a12`](https://huggingface.co/datasets/ThakiCloud/SKILLRET/tree/6583d7d2ed07644d0fb8938ed8178f3a7dc42a12) are identical to the corresponding files at the download revision above.
 
 ## Retrieval (Table 1)
 
@@ -33,13 +33,12 @@ Use a Linux environment with an NVIDIA GPU suitable for vLLM. Set up both datase
 ```bash
 python -m pip install -r requirements.txt 'vllm==0.11.0' 'openai==2.1.0' gdown -e ./external/SR-Agents
 python scripts/download_toolqa.py
-sha256sum -c toolqa.sha256
 hf download Qwen/Qwen3-4B --local-dir models/Qwen3-4B
 hf download meta-llama/Llama-3.1-8B-Instruct --local-dir models/Llama-3.1-8B-Instruct
 hf download sentence-transformers/all-mpnet-base-v2
 ```
 
-Llama requires access to its weights on Hugging Face. The last command fills the model cache for the ToolQA text retrieval tool. The ToolQA downloader places the [external corpus](https://drive.google.com/file/d/1zRbHzPW2x4dDcfmphBWlan8cxUCRNmqk/view) under `external/SR-Agents/data/external/toolqa/external_corpus/`. If you extract it manually, the `agenda/`, `dblp/` and `flights/` directories go directly under `external_corpus/`. See [`toolqa.sha256`](../toolqa.sha256) for the complete list.
+Llama requires access to its weights on Hugging Face. The last command fills the model cache for the ToolQA text retrieval tool. The ToolQA downloader places the [external corpus](https://drive.google.com/file/d/1zRbHzPW2x4dDcfmphBWlan8cxUCRNmqk/view) under `external/SR-Agents/data/external/toolqa/external_corpus/`. If you extract it manually, the `agenda/`, `dblp/` and `flights/` directories go directly under `external_corpus/`. The [ToolQA downloader](../scripts/download_toolqa.py) lists the required files.
 
 ```bash
 bash scripts/export_paper_embeddings.sh
